@@ -91,14 +91,13 @@ export const signIn = async (req, res) => {
     }
 
     const token = await genToken(user._id)
-    console.log(token)
     res.cookie('token', token, {
         httpOnly: true,
         sameSite: true,
         maxAge: 30*24*60*60*1000
     })
 
-    return res.status(200).json({message:"User Login Successful"})
+    return res.status(200).json(user)
 
 
     
